@@ -137,12 +137,12 @@ jobs:
               t3 = os.environ["P3_TOP3"].replace("|", "、")
               parts.append(f"试机号预测 {os.environ['P3_TARGET']}期(排列3)\n独胆: {os.environ['P3_TOP1']}\n二码: {t2}\n三码: {t3}")
           msg = "\n\n".join(parts)
-          payload = {"actions": [{"type": "wechat_message", "row": 1, "text": msg}]}
+          payload = {"text": msg}
           open("/tmp/wx_payload.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
           print(msg)
           PY
           echo "正在推送..."
-          curl --fail --silent --show-error --retry 2 --retry-delay 3 --max-time 120 -X POST -H "Content-Type: application/json" -H "Authorization: Bearer $WKY_API_TOKEN" "https://pa.555606.xyz/v1/notify" -d @/tmp/wx_payload.json
+          curl --fail --silent --show-error --retry 2 --retry-delay 3 --max-time 120 -X POST -H "Content-Type: application/json" -H "Authorization: Bearer $WKY_API_TOKEN" "https://phj110.13982.com/v1/wechat/send" -d @/tmp/wx_payload.json
           echo ""
           echo "微信推送已发送"
 
